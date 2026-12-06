@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   if (!body || typeof body !== 'object') body = {};
-  const allowed = new Set(['names','register','affInfo','affSubmit','login','load','addSale','delSale','addPr','setPr','delPr','addAff','delAff','togAff','addLive','delLive','saveLog','addMk','updMk','delMk']);
+  const allowed = new Set(['names','register','affInfo','affSubmit','login','load','addSale','delSale','addPr','setPr','delPr','addAff','delAff','togAff','addLive','delLive','saveLog','addMk','updMk','updateMk','changePin','delMk']);
   if (!allowed.has(body.action)) return res.status(400).json({ error: 'Action tidak dikenal' });
   try {
     const upstream = await fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' });
